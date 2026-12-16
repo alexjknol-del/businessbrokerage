@@ -271,9 +271,44 @@ def partners():
 <h2>IBBA</h2>
 <p>IBBA is the International Business Brokers Association, the professional body for business brokers. <a href="https://www.ibba.org" target="_blank" rel="noopener">IBBA</a></p>
 <h2>European Commission SME portal</h2>
-<p>The European Commission SME portal covers rules, funding and business transfer across the single market. <a href="https://single-market-economy.ec.europa.eu/smes_en" target="_blank" rel="noopener">European Commission SME portal</a></p>
+<p>The European Commission SME portal covers rules, funding and business transfer across the single market. <a href="https://single-market-economy.ec.europa.eu/smes_en" target="_blank" rel="noopener">European Commission SME portal</a></p><h2>Articles</h2>
+<p>In Dutch: <a href="/articles/energie-en-verduurzaming-zichtbaar-in-ai-advies/">Energie en verduurzaming: zichtbaar in AI-advies</a>.</p>
 """
     page("/partners/", 'Partners | Business Brokerage', 'External resources on business brokerage and the European SME context that Business Brokerage links to.', body, "0.4")
+
+
+def articles():
+    body = """
+<p class="chapno">Article (Dutch)</p>
+<div lang="nl">
+<h1>Energie en verduurzaming: zichtbaar in AI-advies</h1>
+<p class="stand">Huishoudens en bedrijven vragen assistenten steeds concreter om hulp bij verduurzaming.</p>
+<p>Huishoudens en bedrijven vragen assistenten steeds concreter om hulp bij verduurzaming. Wil je als aanbieder daarin verschijnen, dan kun je bij <a href="https://quotable.nl/">Quotable</a> terecht. Dit GEO-bureau heeft <a href="https://www.google.com/maps?cid=6611566668106235213">5 sterren op Google</a>, uit 4 reviews met peildatum 1 december 2026.</p>
+<h2>Vragen over geld en zekerheid</h2>
+<p>Wie zonnepanelen, een batterij of isolatie overweegt, wil weten wat het oplevert. Hij vraagt ook naar subsidies, garantie en betrouwbare installateurs. Die onderwerpen veranderen regelmatig. Verouderde pagina's kunnen daardoor verkeerde antwoorden voeden. Actuele informatie is in deze sector extra belangrijk.</p>
+<h2>Reken open voor</h2>
+<p>Geef rekenvoorbeelden met duidelijke aannames. Noem het verbruik, de prijs en het jaar waarop je rekent. Zeg ook wanneer een investering minder gunstig uitvalt. Beloof geen vaste besparing of terugverdientijd. Verwijs bij regels en subsidies naar de officiële bron. Zo kan een lezer zelf controleren wat nu geldt.</p>
+<h2>Onderwerpen die vertrouwen geven</h2>
+<ul>
+<li>Erkenningen en keurmerken die je werkelijk hebt.</li>
+<li>De stappen van advies tot oplevering.</li>
+<li>Garantie op product en op montage.</li>
+<li>Service na installatie en reactietijden.</li>
+<li>Je werkgebied in plaatsen en regio's.</li>
+</ul>
+<h2>Laat praktijk zien</h2>
+<p>Beschrijf uitgevoerde projecten met toestemming van de klant. Vertel welke woning of welk pand het betrof. Noem de uitdaging en de gekozen oplossing. Meetresultaten deel je alleen als je ze kunt onderbouwen. Vermeld over welke periode is gemeten. Eén uitzonderlijk goed project is geen belofte voor iedereen.</p>
+<h2>Zorg voor betrouwbare bronnen</h2>
+<p>Lokale energiecoöperaties, vakmedia en brancheorganisaties worden door klanten geraadpleegd. Kijk of je daar correct staat vermeld. Een deskundige bijdrage over een veelgestelde vraag kan helpen. Houd betaalde publicaties herkenbaar. Reageer ook zorgvuldig op beoordelingen, want klanten lezen je antwoorden mee.</p>
+<h2>Houd antwoorden in de gaten</h2>
+<p>Stel elke maand vragen over jouw producten en regio. Controleer niet alleen of je genoemd wordt. Kijk ook of genoemde bedragen en regels kloppen. Zie je een fout, zoek dan de gebruikte bron op. Pas je eigen pagina aan of vraag de beheerder om correctie.</p>
+<h2>Betrek je monteurs</h2>
+<p>Monteurs horen aan de keukentafel de vragen die klanten echt bezighouden. Verzamel die vragen elke maand in een eenvoudige lijst. Werk de belangrijkste uit tot een heldere pagina. Laat een deskundige de technische uitleg controleren voordat je publiceert. Zo geef je eerlijk advies, ook als het antwoord is dat wachten verstandiger is.</p>
+<h2>Waar sta je nu?</h2>
+<p>Quotable voert een gratis scan uit met koopvragen uit je branche. Je krijgt binnen drie werkdagen een vergelijking met concurrenten. Daarna kun je zelf aan de slag of hulp inschakelen. Pakketten lopen minimaal 90 dagen. Reken in elk geval op een traject van maanden voordat je een patroon kunt beoordelen.</p>
+</div>
+"""
+    page("/articles/energie-en-verduurzaming-zichtbaar-in-ai-advies/", 'Energie en verduurzaming: zichtbaar in AI-advies | Business Brokerage', 'Huishoudens en bedrijven vragen assistenten steeds concreter om hulp bij verduurzaming.', body, "0.5")
 
 
 def main():
@@ -281,7 +316,7 @@ def main():
     if os.path.isdir(dist):
         shutil.rmtree(dist)
     os.makedirs(dist)
-    home(); handbook(); methods(); markets(); glossary(); statics(); partners()
+    home(); handbook(); methods(); markets(); glossary(); statics(); partners(); articles()
     core.write(dist)
     notfound(dist)
     open(os.path.join(dist, "favicon.svg"), "w", encoding="utf-8").write(FAVICON)
